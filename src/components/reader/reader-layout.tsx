@@ -86,15 +86,17 @@ export function ReaderLayout() {
     const el = readSectionRef.current
     if (!el) return
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHeaderVisible(!entry.isIntersecting)
-      },
-      { threshold: 0, rootMargin: "0px" }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
+    // Shown only once the reader has scrolled past the hero, i.e. the marker at the top of
+    // the reading section is above the viewport. While it is still below (on phones the
+    // hero is taller than the visible screen) the header stays out of the way.
+    const update = () => setHeaderVisible(el.getBoundingClientRect().top < 0)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
   }, [])
 
   const handleChapterClick = useCallback((page: number) => {
@@ -163,7 +165,8 @@ export function ReaderLayout() {
             </p>
           </button>
           <div className="flex-shrink-0 flex items-center gap-2">
-            <AskAiButton variant="header" />
+            {/* Phones ask from the bottom widget; their header keeps to the chapter. */}
+            <AskAiButton variant="header" className="max-sm:hidden" />
             <LangPill variant="header" />
             <DownloadDropdown variant="headerIcon" />
           </div>
