@@ -42,6 +42,9 @@ export interface UiStrings {
   askBack: string
   askRedirecting: string
   askRedirectLink: string
+  askInlineTitle: string
+  askInlineLead: string
+  askInlineHint: string
   askExamples: string[]
 }
 
@@ -80,6 +83,10 @@ const en: UiStrings = {
   askBack: "Back to the plan",
   askRedirecting: "Opening Ask the Plan…",
   askRedirectLink: "Continue",
+  askInlineTitle: "Have a question about the plan?",
+  askInlineLead:
+    "Ask AI. It answers from the document itself and shows you the exact page it comes from.",
+  askInlineHint: "Enter to send · Shift + Enter for a new line",
   askExamples: [
     "What happens to PDVSA and the oil industry?",
     "How is the USD 6 trillion financed?",
@@ -125,6 +132,10 @@ const es: UiStrings = {
   askBack: "Volver al plan",
   askRedirecting: "Abriendo Pregúntale al Plan…",
   askRedirectLink: "Continuar",
+  askInlineTitle: "¿Tienes una pregunta sobre el plan?",
+  askInlineLead:
+    "Pregúntale a la IA. Responde con lo que dice el documento y te muestra la página exacta de donde lo saca.",
+  askInlineHint: "Enter para enviar · Shift + Enter para otra línea",
   askExamples: [
     "¿Qué pasa con PDVSA y el petróleo?",
     "¿Cómo se financian los 6 billones de dólares?",

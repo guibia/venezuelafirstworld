@@ -13,6 +13,9 @@ export const ASK_ORIGIN = "https://preguntale-al-plan.vercel.app"
  */
 export const ASK_EMBED: boolean = false
 
+/** id of the in-page ask card; the floating widget steps aside while it is on screen. */
+export const ASK_INLINE_ID = "ask-inline"
+
 /** Address of the chat itself, with the question to ask on arrival. */
 export function askUrl(question?: string): string {
   const q = question?.trim()

@@ -10,6 +10,7 @@ import { getStrings } from "@/lib/strings"
 import { LangPill } from "@/components/lang-pill"
 import { DownloadDropdown } from "@/components/download-dropdown"
 import { AskAiButton } from "@/components/ask-ai-button"
+import { AskInline } from "@/components/ask-inline"
 
 interface ActiveLocation {
   partLabel: string
@@ -195,8 +196,11 @@ export function ReaderLayout() {
         </div>
       )}
 
+      {/* Invitation to ask the plan with AI, before Roberto's video and letter */}
+      <AskInline />
+
       {/* Intro video */}
-      <div className="max-w-[680px] mx-auto px-6 pt-24 pb-0">
+      <div className="max-w-[680px] mx-auto px-6 pt-12 pb-0">
         <div className="rounded-xl overflow-hidden shadow-lg">
           <video
             src="/intro.mp4"

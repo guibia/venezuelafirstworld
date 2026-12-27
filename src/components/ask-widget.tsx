@@ -10,11 +10,11 @@ import {
 import { ArrowUp, Sparkles, X } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
 import { getStrings } from "@/lib/strings"
-import { openAsk } from "@/lib/ask"
+import { ASK_INLINE_ID, openAsk } from "@/lib/ask"
+import { useRotatingIndex } from "@/lib/use-rotating-index"
 import { cn } from "@/lib/utils"
 
 const HIDDEN_KEY = "vfw.askWidget.hidden"
-const ROTATE_MS = 3500
 
 /** Keeps focus in the input: Safari does not focus buttons on click, so without this the
  *  input's blur would fold the panel away before the click on a suggestion lands. */
@@ -39,7 +39,8 @@ function useClosedThisSession(): boolean {
 
 /**
  * Floating "ask the plan with AI" pill at the bottom of the page. It shows once the hero
- * has scrolled away and steps aside over the footer. Collapsed it invites a question with
+ * has scrolled away, and steps aside over the footer and while the in-page ask card
+ * (AskInline) is on screen. Collapsed it invites a question with
  * a rotating example; focused it unfolds a few suggestions. Sending opens the chat with
  * the question already asked (see src/lib/ask.ts). It can be hidden for the session.
  */
@@ -54,17 +55,21 @@ export function AskWidget() {
   const [inView, setInView] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const [q, setQ] = useState("")
-  const [idx, setIdx] = useState(0)
+  // Rotate the example question while there is nothing typed.
+  const idx = useRotatingIndex(examples.length, !!q)
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  // Past the hero, and not over the footer.
+  // Past the hero, not over the footer, and not doubling the in-page ask card.
   useEffect(() => {
     const update = () => {
-      const pastHero = window.scrollY > window.innerHeight * 0.6
+      const vh = window.innerHeight
+      const pastHero = window.scrollY > vh * 0.6
       const footer = document.querySelector("footer")
       const footerTop = footer?.getBoundingClientRect().top ?? Infinity
-      setInView(pastHero && footerTop > window.innerHeight - 24)
+      const card = document.getElementById(ASK_INLINE_ID)?.getBoundingClientRect()
+      const cardOnScreen = !!card && card.bottom > 0 && card.top < vh
+      setInView(pastHero && footerTop > vh - 24 && !cardOnScreen)
     }
     update()
     window.addEventListener("scroll", update, { passive: true })
@@ -74,13 +79,6 @@ export function AskWidget() {
       window.removeEventListener("resize", update)
     }
   }, [])
-
-  // Rotate the example question while there is nothing typed.
-  useEffect(() => {
-    if (q) return
-    const t = setInterval(() => setIdx((i) => (i + 1) % examples.length), ROTATE_MS)
-    return () => clearInterval(t)
-  }, [q, examples.length])
 
   const shown = !hidden && (inView || expanded)
 
@@ -105,7 +103,7 @@ export function AskWidget() {
     }
   }
 
-  const example = examples[idx % examples.length]
+  const example = examples[idx]
 
   return (
     <div
