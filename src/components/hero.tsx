@@ -5,6 +5,7 @@ import { useLanguage } from "@/lib/i18n"
 import { getStrings } from "@/lib/strings"
 import { LangPill } from "@/components/lang-pill"
 import { DownloadDropdown } from "@/components/download-dropdown"
+import { AskAiButton } from "@/components/ask-ai-button"
 
 export function Hero() {
   const { lang } = useLanguage()
@@ -18,8 +19,9 @@ export function Hero() {
       />
       <div className="absolute inset-0 bg-black/80" />
 
-      {/* Subtle EN/ES toggle in top-right corner */}
-      <div className="absolute top-5 right-5 sm:top-6 sm:right-6 z-20">
+      {/* Top-right corner: ask the plan with AI, and the subtle EN/ES toggle */}
+      <div className="absolute top-5 right-5 sm:top-6 sm:right-6 z-20 flex items-center gap-2">
+        <AskAiButton variant="hero" />
         <LangPill variant="hero" />
       </div>
 

@@ -9,6 +9,7 @@ import { useLanguage } from "@/lib/i18n"
 import { getStrings } from "@/lib/strings"
 import { LangPill } from "@/components/lang-pill"
 import { DownloadDropdown } from "@/components/download-dropdown"
+import { AskAiButton } from "@/components/ask-ai-button"
 
 interface ActiveLocation {
   partLabel: string
@@ -162,6 +163,7 @@ export function ReaderLayout() {
             </p>
           </button>
           <div className="flex-shrink-0 flex items-center gap-2">
+            <AskAiButton variant="header" />
             <LangPill variant="header" />
             <DownloadDropdown variant="headerIcon" />
           </div>
